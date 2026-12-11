@@ -17,6 +17,8 @@
 - Fixed the bug of without authentication user was able to open the browse screen
 - Unsubscribe to the onAuthStateChanged callback
 - Used constants.js file for all the hardcoded values
+- Register TMDB API, created account for TMDB API, and got access token for the API access
+- Get data from the TMDB nowPlaying API in the JSON format
 - 
 
 
