@@ -2,10 +2,10 @@ import { useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
 import Header from "./Header";
-import { checkValidData } from "./utils/validate";
-import { auth } from "./utils/firebase";
-import { addUser } from "./utils/userSlice";
-import { DEFAULT_USER_AVATAR } from "./utils/constants";
+import { checkValidData } from "../utils/validate";
+import { auth } from "../utils/firebase";
+import { addUser } from "../utils/userSlice";
+import { DEFAULT_USER_AVATAR } from "../utils/constants";
 
 const Login = () => {
     const [isSignInForm, setSignInForm] = useState(true);
