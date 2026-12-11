@@ -8,7 +8,13 @@
 - Sign Up Form
 - Form Validations
 - useRef Hook
-
+- Firebase Setup
+- Deploying our app to the production using Firebase
+- Implemented Sign Up and Sign In Fuctionality using Firebase API's
+- Created Redux Store with the userSlice (Redux Implementation)
+- Implemented the Sign Out functionality
+- Updated the Profile of User
+- 
 
 
 # Features
