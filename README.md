@@ -19,6 +19,9 @@
 - Used constants.js file for all the hardcoded values
 - Register TMDB API, created account for TMDB API, and got access token for the API access
 - Get data from the TMDB nowPlaying API in the JSON format
+- Custom Hoold Creation
+- Fetch data from the server for the video
+- Embedded youtube video using the iframe
 - 
 
 
