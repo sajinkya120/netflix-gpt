@@ -1,25 +1,52 @@
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { signOut } from "firebase/auth";
+import { useSelector, useDispatch } from "react-redux";
+import { signOut, onAuthStateChanged } from "firebase/auth";
 import { auth } from "./utils/firebase";
-import { useSelector } from "react-redux";
+import { addUser, removeUser } from "./utils/userSlice";
+import { LOGO } from "./utils/constants";
 
 const Header = () => {
+    const dispatch = useDispatch();
     const navigate = useNavigate();
     const user = useSelector((store) => store.user);
 
-    const handleSignOut = () => {
-        signOut(auth).then(() => {
-            navigate("/");
-        }).catch((error) => {
-            navigate("/error");
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const { uid, email, displayName, photoURL } = user;
+                dispatch(
+                    addUser({
+                        uid: uid,
+                        email: email,
+                        displayName: displayName,
+                        photoURL: photoURL
+                    })
+                );
+                navigate("/browse");
+            } else {
+                dispatch(removeUser());
+                navigate("/");
+            }
         });
+
+        // unsubscribe() method gets called when the component gets unmounted. 
+        return () => unsubscribe();
+    }, []);
+
+    const handleSignOut = () => {
+        signOut(auth)
+            .then(() => { })
+            .catch((error) => {
+                navigate("/error");
+            });
     }
 
     return (
         <div className="w-screen absolute p-4 z-20 bg-gradient-to-b from-black flex justify-between">
             <img
                 className="w-40"
-                src="https://occ.a.nflxso.net/dnmt/api/v6/iL4oJVDYZ8KLSrJ6eG2OwtghbfQ/AAAAAS6l27Vlg_wxQ-yA9fRU5ACyEbvDusVWAvGSsm1FIsZ-I7pe9LWOTyLiZsiZnErgGXdsu47uK6pD6hEUP-KSSnGkP3XCE3mwQ21wKhpQXOyTYkX44jQUUpRDmdM8GLl8KfffPfJUTXk.svg"
+                src={LOGO}
                 alt="Logo"
             />
 

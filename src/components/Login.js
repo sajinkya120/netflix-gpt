@@ -1,16 +1,15 @@
 import { useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
 import Header from "./Header";
 import { checkValidData } from "./utils/validate";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { auth } from "./utils/firebase";
-import { useDispatch } from "react-redux";
 import { addUser } from "./utils/userSlice";
+import { DEFAULT_USER_AVATAR } from "./utils/constants";
 
 const Login = () => {
     const [isSignInForm, setSignInForm] = useState(true);
     const [errorMessage, setErrorMessage] = useState('');
-    const navigate = useNavigate();
     const dispatch = useDispatch();
 
     const name = useRef(null);
@@ -37,7 +36,7 @@ const Login = () => {
                 // Update the profile data with logged in user
                 updateProfile(user, {
                     displayName: name.current.value,
-                    photoURL: "https://avatars.githubusercontent.com/u/39516630?s=400&u=5558ea5f0607fbc73e4541fb4c4fd465d679f6b4&v=4"
+                    photoURL: DEFAULT_USER_AVATAR
                 }).then(() => {
                     const { uid, email, displayName, photoURL } = auth.currentUser;
                     dispatch(
@@ -48,7 +47,6 @@ const Login = () => {
                             photoURL: photoURL
                         })
                     );
-                    navigate("/browse");
                 }).catch((error) => {
                     setErrorMessage(error.message);
                 });
@@ -65,13 +63,6 @@ const Login = () => {
                 password.current.value
             ).then((userCredential) => {
                 const user = userCredential.user;
-                dispatch(addUser({
-                    uid: user.uid,
-                    email: user.email,
-                    displayName: user.displayName,
-                    photoURL: user.photoURL
-                }));
-                navigate("/browse");
             })
                 .catch((error) => {
                     const errorCode = error.code;

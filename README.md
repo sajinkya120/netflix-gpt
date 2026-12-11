@@ -14,6 +14,9 @@
 - Created Redux Store with the userSlice (Redux Implementation)
 - Implemented the Sign Out functionality
 - Updated the Profile of User
+- Fixed the bug of without authentication user was able to open the browse screen
+- Unsubscribe to the onAuthStateChanged callback
+- Used constants.js file for all the hardcoded values
 - 
 
 
