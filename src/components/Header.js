@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { signOut, onAuthStateChanged } from "firebase/auth";
 import { auth } from "../utils/firebase";
 import { addUser, removeUser } from "../utils/userSlice";
-import { LOGO } from "../utils/constants";
+import { LOGO, DEFAULT_USER_AVATAR } from "../utils/constants";
 
 const Header = () => {
     const dispatch = useDispatch();
@@ -53,8 +53,8 @@ const Header = () => {
             {user && (
                 <div className="flex">
                     <img
-                        className="w-12 h-12 p-2"
-                        src={user?.photoURL}
+                        className="w-12 h-12 rounded-full object-cover"
+                        src={user.photoURL ? user.photoURL : DEFAULT_USER_AVATAR}
                         alt="userIcon"
                     />
                     <button onClick={handleSignOut} className="text-white">(Sign Out)</button>
