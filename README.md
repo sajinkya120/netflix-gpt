@@ -3,8 +3,11 @@
 - Create React App
 - Configure the Tailwind CSS
 - Header
+- Routing
 - Login Form
-
+- Sign Up Form
+- Form Validations
+- useRef Hook
 
 
 

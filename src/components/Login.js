@@ -1,12 +1,21 @@
-
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Header from "./Header";
+import { checkValidData } from "./utils/validate";
 
 const Login = () => {
     const [isSignInForm, setSignInForm] = useState(true);
+    const [errorMessage, setErrorMessage] = useState('');
+
+    const email = useRef(null);
+    const password = useRef(null);
 
     const toggleSignInForm = () => {
         setSignInForm(!isSignInForm);
+    };
+
+    const handleBtnClick = () => {
+        const message = checkValidData(email.current.value, password.current.value);
+        setErrorMessage(message);
     };
 
     return (
@@ -39,18 +48,25 @@ const Login = () => {
                     )}
 
                     <input
-                        type="email"
+                        ref={email}
+                        type="text"
                         placeholder="Email Address"
                         className="p-3 m-4 w-full bg-gray-700 rounded-md"
                     />
 
                     <input
+                        ref={password}
                         type="password"
                         placeholder="Password"
                         className="p-3 m-4 w-full bg-gray-700 rounded-md"
                     />
 
-                    <button className="p-3 m-4 bg-red-700 w-full rounded-md">
+                    <p className="mx-4 text-red-700">
+                        {errorMessage}
+                    </p>
+
+                    <button className="p-3 m-4 bg-red-700 w-full rounded-md"
+                        onClick={handleBtnClick}>
                         {isSignInForm ? "Sign In" : "Sign Up"}
                     </button>
 
