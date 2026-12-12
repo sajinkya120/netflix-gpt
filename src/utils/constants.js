@@ -6,7 +6,7 @@ export const API_OPTIONS = {
   method: 'GET',
   headers: {
     accept: 'application/json',
-    Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiNDFjNzdiZjIzZjY1MTI3NTdjNDRlMTQzNGZhM2EzYSIsIm5iZiI6MTc5NzAxMzMxNS4xNDcsInN1YiI6IjZiMWMzZjQzYWE2MjA0MDQwMzllMGNmNSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.K8NTCR35Y3yfLr76_-ksrL0AFzwXY6IWSiT1aJzWn_8'
+    Authorization: 'Bearer ' + process.env.REACT_API_TMDB_KEY
   }
 };
 
