@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { signOut, onAuthStateChanged } from "firebase/auth";
 import { auth } from "../utils/firebase";
 import { addUser, removeUser } from "../utils/userSlice";
+import { toggleGptSearchView } from "../utils/gptSlice";
 import { LOGO, DEFAULT_USER_AVATAR } from "../utils/constants";
 
 const Header = () => {
@@ -42,6 +43,10 @@ const Header = () => {
             });
     }
 
+    const handleGptSearchClick = () => {
+        dispatch(toggleGptSearchView())
+    }
+
     return (
         <div className="w-screen absolute p-4 z-20 bg-gradient-to-b from-black flex justify-between">
             <img
@@ -52,6 +57,12 @@ const Header = () => {
 
             {user && (
                 <div className="flex">
+                    <button
+                        className="p-4 mx-4 bg-purple-800 text-white rounded-md"
+                        onClick={handleGptSearchClick}
+                    >
+                        GPT Search
+                    </button>
                     <img
                         className="w-12 h-12 rounded-full object-cover"
                         src={user.photoURL ? user.photoURL : DEFAULT_USER_AVATAR}

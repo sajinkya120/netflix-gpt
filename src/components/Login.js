@@ -5,7 +5,7 @@ import Header from "./Header";
 import { checkValidData } from "../utils/validate";
 import { auth } from "../utils/firebase";
 import { addUser } from "../utils/userSlice";
-import { DEFAULT_USER_AVATAR } from "../utils/constants";
+import { DEFAULT_USER_AVATAR, BG_URL } from "../utils/constants";
 
 const Login = () => {
     const [isSignInForm, setSignInForm] = useState(true);
@@ -80,7 +80,7 @@ const Login = () => {
             <div className="absolute w-full h-full">
                 <img
                     className="w-full h-full object-cover"
-                    src="https://assets.nflxext.com/ffe/siteui/vlv3/8bb27017-c41b-40e2-b47d-263711819ff2/web/IN-en-20261207-TRIFECTA-perspective_ff5598ee-7dd4-458a-8775-5ac7ea6a1121_large.jpg"
+                    src={BG_URL}
                     alt="Netflix-Bg"
                 />
             </div>
